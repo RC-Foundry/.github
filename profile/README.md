@@ -9,7 +9,7 @@
 
 <h1>RC-Foundry</h1>
 
-> 🚧 Organization Setup in Progress
+> 🚧 Organization Setup in Progress (Administrator: [@aiiii01](https://github.com/aiiii01))
 >
 > Welcome! Our GitHub organization is currently in the initial setup phase as we configure repositories, permissions, licensing, and workflows.
 > Since the infrastructure is still taking shape, some automated notifications or standard processes may not be fully active yet. For questions, access requests, or licensing inquiries, please reach out to maintainers directly.

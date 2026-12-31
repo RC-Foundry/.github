@@ -33,7 +33,7 @@ Preferred channel — **GitHub Private Vulnerability Reporting**:
 
 If private reporting is unavailable or the issue also affects several repositories,
 use the fallback channel: contact the project administrator privately through the
-project profile (`@aiiii01`, GitHub User ID `119109091`) or by email at
+project profile ([@aiiii01](https://github.com/aiiii01), GitHub User ID `119109091`) or by email at
 `github.rcfoundry@gmail.com`. Do not post personal records, credentials, tokens,
 identity documents or confidential third-party material in any public place or
 issue tracker.
