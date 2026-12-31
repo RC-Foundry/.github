@@ -71,7 +71,7 @@
         A vendor-independent, atomic security architecture built around <strong>hypervisor isolation</strong> (pKVM / Xen profiles), <strong>eBPF-LSM enforcement</strong>, and dynamic <strong>S-Groups</strong> — decoupling security updates from OS vendor lifecycles.
       </p>
       <p>
-        <a href="https://github.com/rc-foundry"><strong>Architecture &amp; RFCs (coming soon) →</strong></a>
+        <em>Architecture &amp; RFCs (coming soon).</em>
       </p>
     </td>
   </tr>
