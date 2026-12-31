@@ -1,0 +1,137 @@
+name: RCF-CLA Archive & Lock on Merge
+
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  archive-cla-record:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    env:
+      CLA_REPO: 'rc-foundry/.github'
+      CLA_VERSION: 'RCF-CLA-1.0-draft'
+      # NOTE: pinned to the pre-draft commit; update after the draft CLA commit lands.
+      CLA_COMMIT_SHA: 'b1fe767b53df767569e33a7717522cac2ee68d305ae0eb0df24a9d8c34bd02f1'
+      CLA_PATH: 'CLA/RCF-CLA-1.0-draft.md'
+      CLA_AUDIT_REPO: ${{ vars.CLA_AUDIT_REPO }}
+      CLA_AUDIT_TOKEN: ${{ secrets.CLA_AUDIT_TOKEN }}
+    steps:
+      - name: Lock merged PR and collect CLA evidence
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const prNumber = context.payload.pull_request.number;
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: prNumber
+            });
+
+            // 1. Блокируем PR, чтобы комментарии с согласием нельзя было удалить/отредактировать
+            try {
+              await github.rest.issues.lock({
+                owner,
+                repo,
+                issue_number: prNumber,
+                lock_reason: 'resolved'
+              });
+              core.info(`Locked merged PR #${prNumber}.`);
+            } catch (err) {
+              core.warning(`Could not lock PR #${prNumber}: ${err.message}`);
+            }
+
+            // 2. Собираем доказательную запись (по CLA §10 и PREPARE-RU.md §4)
+            const [commits, files, comments] = await Promise.all([
+              github.paginate(github.rest.pulls.listCommits, { owner, repo, pull_number: prNumber, per_page: 100 }),
+              github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: prNumber, per_page: 100 }),
+              github.paginate(github.rest.issues.listCommentsForRepo, { owner, repo, per_page: 100 })
+            ]);
+
+            const claRepo = (process.env.CLA_REPO || `${owner}/${repo}`).trim();
+            const claSha = (process.env.CLA_COMMIT_SHA || '').trim();
+            const claPath = (process.env.CLA_PATH || 'CLA/RCF-CLA-1.0-draft.md').trim();
+
+            const record = {
+              recorded_at: new Date().toISOString(),
+              cla_version: process.env.CLA_VERSION || 'RCF-CLA-1.0-draft',
+              cla_commit_sha: claSha,
+              cla_url: `https://github.com/${claRepo}/blob/${claSha}/${claPath}`,
+              repository: `${owner}/${repo}`,
+              pr_number: pr.number,
+              pr_url: pr.html_url,
+              base_sha: pr.base.sha,
+              head_sha: pr.head.sha,
+              merge_commit_sha: pr.merge_commit_sha,
+              merged_at: pr.merged_at,
+              merged_by: pr.merged_by ? { id: pr.merged_by.id, login: pr.merged_by.login } : null,
+              changed_files: files.map((f) => ({ filename: f.filename, status: f.status })),
+              commits: commits.map((c) => ({
+                sha: c.sha,
+                author_id: c.author?.id ?? null,
+                author_login: c.author?.login ?? null,
+                committer_id: c.committer?.id ?? null,
+                committer_login: c.committer?.login ?? null,
+                verified: Boolean(c.commit.verification?.verified)
+              })),
+              consent_comments: comments
+                .filter((c) => c.user?.type !== 'Bot' && /I expressly agree to RCF-CLA/i.test(c.body || '') && commits.some((k) => k.author?.id === c.user?.id || k.committer?.id === c.user?.id || k.commit.message.includes(`<${c.user?.id}+`)))
+                .map((c) => ({
+                  comment_id: c.id,
+                  user_id: c.user?.id ?? null,
+                  user_login: c.user?.login ?? null,
+                  created_at: c.created_at,
+                  updated_at: c.updated_at,
+                  url: c.html_url,
+                  body: c.body
+                }))
+            };
+
+            const jsonContent = JSON.stringify(record, null, 2) + '\n';
+            const localFile = `rcf-cla-record-PR-${pr.number}.json`;
+            fs.writeFileSync(localFile, jsonContent, 'utf8');
+
+            // 3. Опционально пушим JSON в отдельный приватный репозиторий-архив
+            const auditRepo = (process.env.CLA_AUDIT_REPO || '').trim();
+            const auditToken = (process.env.CLA_AUDIT_TOKEN || '').trim();
+            if (auditRepo && auditToken && auditRepo.includes('/')) {
+              const targetPath = `records/${repo}/PR-${pr.number}-${(pr.merge_commit_sha || 'merged').slice(0, 12)}.json`;
+              const apiUrl = `https://api.github.com/repos/${auditRepo}/contents/${targetPath}`;
+              const resp = await fetch(apiUrl, {
+                method: 'PUT',
+                headers: {
+                  Authorization: `Bearer ${auditToken}`,
+                  Accept: 'application/vnd.github+json',
+                  'Content-Type': 'application/json',
+                  'X-GitHub-Api-Version': '2022-11-28'
+                },
+                body: JSON.stringify({
+                  message: `Archive RCF-CLA record for ${owner}/${repo}#${pr.number}`,
+                  content: Buffer.from(jsonContent, 'utf8').toString('base64')
+                })
+              });
+              if (!resp.ok) {
+                const errText = await resp.text();
+                core.setFailed(`Failed to push CLA record to ${auditRepo}: ${resp.status} ${errText}`);
+                return;
+              }
+              core.info(`Archived CLA record to private repo ${auditRepo}/${targetPath}`);
+            } else {
+              core.info('CLA_AUDIT_REPO / CLA_AUDIT_TOKEN not set; record saved as workflow artifact only.');
+            }
+
+      - name: Upload CLA evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rcf-cla-record-PR-${{ github.event.pull_request.number }}
+          path: rcf-cla-record-PR-${{ github.event.pull_request.number }}.json
+          retention-days: 90

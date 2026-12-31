@@ -1,0 +1,5 @@
+# DRAFT — NOT IN EFFECT: LicenseRef-RCF-SAL-1.0-draft is an unfinished draft and grants no rights.
+# SPDX-License-Identifier: LicenseRef-RCF-SAL-1.0-draft
+# SPDX-FileCopyrightText: 2026 RC-Foundry and respective contributors
+# Project: RC-Foundry (https://github.com/rc-foundry)
+# Covered Software under RCF-SAL-1.0-draft; see LICENSE-draft and NOTICE-draft.md.

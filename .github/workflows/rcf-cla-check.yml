@@ -1,0 +1,366 @@
+name: RCF-CLA Check
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited]
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Pull request number to re-verify'
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+  statuses: write
+
+concurrency:
+  group: rcf-cla-pr-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
+  cancel-in-progress: true
+
+jobs:
+  verify-cla:
+    name: CLA runner
+    runs-on: ubuntu-latest
+    env:
+      # https://api.github.com/users/ВАШ_ЛОГИН -> поле "id"
+      FOUNDER_GITHUB_ID: '119109091'
+      FOUNDER_ADMIN_LABEL: '@aiiii01 (ID: 119109091)'
+      CLA_REPO: 'rc-foundry/.github'
+      # NOTE: pinned to the pre-draft commit; update after the draft CLA commit lands.
+      CLA_COMMIT_SHA: 'b1fe767b53df767569e33a7717522cac2ee68d305ae0eb0df24a9d8c34bd02f1'
+      CLA_VERSION: 'RCF-CLA-1.0-draft'
+      CLA_PATH: 'CLA/RCF-CLA-1.0-draft.md'
+      STATUS_CONTEXT: 'RCF-CLA Check'
+    steps:
+      - name: Verify RCF-CLA compliance
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const founderId = (process.env.FOUNDER_GITHUB_ID || '').trim();
+            const founderLabel = (process.env.FOUNDER_ADMIN_LABEL || '').trim();
+            const claSha = (process.env.CLA_COMMIT_SHA || '').trim();
+            const claVersion = (process.env.CLA_VERSION || 'RCF-CLA-1.0-draft').trim();
+            const claPath = (process.env.CLA_PATH || 'CLA/RCF-CLA-1.0-draft.md').trim();
+            const statusContext = (process.env.STATUS_CONTEXT || 'RCF-CLA Check').trim();
+            const BOT_MARKER = '<!-- rcf-cla-bot -->';
+            const WEB_FLOW_ID = '19864447';
+
+            const { owner, repo } = context.repo;
+
+            // 1. Определяем номер PR
+            let prNumber = null;
+            if (context.eventName === 'pull_request_target') {
+              prNumber = context.payload.pull_request?.number;
+            } else if (context.eventName === 'issue_comment') {
+              if (!context.payload.issue?.pull_request) {
+                core.info('Comment is on a regular Issue, not a PR. Skipping.');
+                return;
+              }
+              prNumber = context.payload.issue.number;
+            } else if (context.eventName === 'workflow_dispatch') {
+              prNumber = Number(context.payload.inputs?.pr_number);
+            }
+
+            if (!prNumber) {
+              core.info('No PR number found. Exiting.');
+              return;
+            }
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: prNumber
+            });
+
+            if (pr.state !== 'open' && context.eventName === 'issue_comment') {
+              core.info(`PR #${prNumber} is ${pr.state}. Skipping comment re-check.`);
+              return;
+            }
+
+            async function setStatus(state, description) {
+              await github.rest.repos.createCommitStatus({
+                owner,
+                repo,
+                sha: pr.head.sha,
+                state,
+                context: statusContext,
+                description: description.slice(0, 140)
+              });
+            }
+
+            // 2. Защита от незаполненных плейсхолдеров
+            if (!/^\d+$/.test(founderId) || !/^[0-9a-f]{40}$/i.test(claSha)) {
+              const msg = 'Workflow misconfigured: set numeric FOUNDER_GITHUB_ID and 40-char CLA_COMMIT_SHA.';
+              await setStatus('error', msg);
+              core.setFailed(msg);
+              return;
+            }
+
+            // 3. Определяем затронутые компоненты (по LICENSE-MAP-draft.md)
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner,
+              repo,
+              pull_number: prNumber,
+              per_page: 100
+            });
+
+            function getScopeBuckets(fileList) {
+              const buckets = new Set();
+              for (const f of fileList) {
+                const p = f.filename;
+                if (p.startsWith('third_party/')) continue;
+                if (p.startsWith('src/')) buckets.add('src/**');
+                else if (p.startsWith('tests/')) buckets.add('tests/**');
+                else if (p.startsWith('scripts/')) buckets.add('scripts/**');
+                else if (p.startsWith('libs/')) buckets.add('libs/**');
+                else if (p.startsWith('docs/')) buckets.add('docs/**');
+                else if (p === '.github/PULL_REQUEST_TEMPLATE.md') buckets.add('.github/PULL_REQUEST_TEMPLATE.md');
+                else if (p.startsWith('.github/')) buckets.add('.github/**');
+                else if (p.startsWith('assets/brand/')) buckets.add('assets/brand/**');
+                else if (p.startsWith('CLA/')) buckets.add('CLA/**');
+                else if (p === 'LICENSE-draft' || p.startsWith('LICENSES/')) buckets.add('LICENSE-draft/LICENSES/**');
+                else if (['README.md', 'CONTRIBUTING-draft.md', 'NOTICE-draft.md', 'LICENSE-MAP-draft.md'].includes(p)) buckets.add('root-docs');
+                else buckets.add(p.includes('/') ? `${p.split('/')[0]}/**` : p);
+              }
+              return Array.from(buckets).sort();
+            }
+
+            const scopeList = getScopeBuckets(files);
+
+            // Если затронуты ТОЛЬКО внешние файлы third_party/**
+            if (files.length > 0 && scopeList.length === 0) {
+              await setStatus('success', 'External third_party/** only — upstream rules apply (no RCF-CLA needed)');
+              core.info('Only third_party/** modified. Passed.');
+              return;
+            }
+
+            // 4. Проверяем все коммиты, подписи, авторов, коммиттеров и Co-authored-by
+            const commits = await github.paginate(github.rest.pulls.listCommits, {
+              owner,
+              repo,
+              pull_number: prNumber,
+              per_page: 100
+            });
+
+            const requiredUsers = new Map(); // numericId -> login
+            const hardErrors = [];
+            if (String(pr.user.id) !== founderId) requiredUsers.set(String(pr.user.id), pr.user.login);
+            if (pr.commits > commits.length) hardErrors.push('Too many commits to verify; split this PR.');
+
+            if (commits.length === 0) {
+              hardErrors.push('Pull request contains no commits.');
+            }
+
+            for (const c of commits) {
+              const shortSha = c.sha.slice(0, 7);
+
+              // Проверка криптографической подписи коммита
+              if (!c.commit.verification || !c.commit.verification.verified) {
+                hardErrors.push(`Commit \`${shortSha}\` is not cryptographically signed (GitHub Verified signature required).`);
+              }
+
+              // Проверка автора коммита
+              if (!c.author || !c.author.id) {
+                const email = c.commit.author?.email || 'unknown';
+                hardErrors.push(`Commit \`${shortSha}\` author (\`${email}\`) is not linked to a GitHub account.`);
+              } else if (String(c.author.id) !== founderId) {
+                requiredUsers.set(String(c.author.id), c.author.login);
+              }
+
+              // Проверка коммиттера (кроме системного GitHub web-flow)
+              if (!c.committer || !c.committer.id) {
+                hardErrors.push(`Commit \`${shortSha}\` committer is not linked to a GitHub account.`);
+              } else {
+                const committerId = String(c.committer.id);
+                if (committerId !== WEB_FLOW_ID && committerId !== founderId) {
+                  requiredUsers.set(committerId, c.committer.login);
+                }
+              }
+
+              // Защита от скрытого соавторства через Co-authored-by
+              const coAuthorRegex = /^co-authored-by:\s*(.+)$/gim;
+              let match;
+              while ((match = coAuthorRegex.exec(c.commit.message || '')) !== null) {
+                const raw = match[1].trim();
+                const noreply = raw.match(/<(\d+)\+([^@>]+)@users\.noreply\.github\.com>/i);
+                if (noreply) {
+                  const coId = noreply[1];
+                  const coLogin = noreply[2];
+                  if (coId !== founderId) {
+                    requiredUsers.set(coId, coLogin);
+                  }
+                } else {
+                  hardErrors.push(
+                    `Commit \`${shortSha}\` has a \`Co-authored-by\` trailer (\`${raw}\`) without a verifiable GitHub ID (` +
+                    `use GitHub noreply email \`ID+login@users.noreply.github.com\` or separate commits).`
+                  );
+                }
+              }
+            }
+
+            // Если коммиты только от Основателя и нет ошибок
+            if (requiredUsers.size === 0 && hardErrors.length === 0) {
+              await setStatus('success', 'Founder-only PR — RCF-CLA check passed');
+              core.info('Founder-only PR. Passed.');
+              return;
+            }
+
+            // 5. Проверяем комментарии в PR на явное согласие каждого участника
+            const comments = await github.paginate(github.rest.issues.listCommentsForRepo, {
+              owner,
+              repo,
+              per_page: 100
+            });
+            comments.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+
+            const claRepo = (process.env.CLA_REPO || `${owner}/${repo}`).trim();
+            const claUrl = `https://github.com/${claRepo}/blob/${claSha}/${claPath}`;            const claUrlLower = claUrl.toLowerCase();
+            const prUrl = pr.html_url;
+            const prUrlLower = prUrl.toLowerCase();
+            const founderIdRegex = new RegExp(`(?<!\\d)${founderId}(?!\\d)`);
+
+            const consentStatus = new Map(); // uid -> { valid, withdrawn, comment }
+
+            for (const comment of comments) {
+              if (!comment.user || comment.user.type === 'Bot') continue;
+              const uid = String(comment.user.id);
+              if (!requiredUsers.has(uid)) continue;
+
+              const rawBody = comment.body || '';
+              const normalized = rawBody.replace(/\s+/g, ' ').trim();
+              const lower = normalized.toLowerCase();
+
+              // Проверка на отзыв согласия
+              if (/\b(withdraw|withdrawing|revoke|revoking)\s+(my\s+)?(rcf-)?(cla\s+)?consent\b/i.test(normalized)) {
+                consentStatus.set(uid, { valid: false, withdrawn: true, comment });
+                continue;
+              }
+
+              // Проверка незаполненных шаблонных скобок
+              const hasPlaceholders =
+                lower.includes('[immutable url') ||
+                lower.includes('[pr url') ||
+                lower.includes('[administrator id');
+
+              const hasExpressAgreement = /I expressly agree to RCF-CLA[\s-]1\.0/i.test(normalized);
+              const hasClaUrl = lower.includes(claUrlLower) && normalized.includes(claSha);
+              const commentPrUrl = comment.html_url.split('#')[0].toLowerCase();const hasPrUrl = lower.includes(commentPrUrl) && (commentPrUrl === prUrlLower || uid === String(pr.user.id));
+              const hasAdminId = founderIdRegex.test(normalized);
+              const hasSection6 = /confirm my authority under Section 6/i.test(normalized);
+              const coversAllScopes = scopeList.every((bucket) => normalized.includes(bucket));
+
+              if (
+                !hasPlaceholders &&
+                hasExpressAgreement &&
+                hasClaUrl &&
+                hasPrUrl &&
+                hasAdminId &&
+                hasSection6
+              ) {
+                consentStatus.set(uid, { valid: true, withdrawn: false, comment });
+              }
+            }
+
+            const missingUsers = [];
+            const verifiedUsers = [];
+            for (const [uid, login] of requiredUsers.entries()) {
+              const st = consentStatus.get(uid);
+              if (st && st.valid) {
+                verifiedUsers.push({ uid, login, comment: st.comment });
+              } else {
+                missingUsers.push({ uid, login, withdrawn: Boolean(st?.withdrawn) });
+              }
+            }
+
+            // Поиск существующего комментария бота (строго от type === 'Bot')
+            const existingBotComment = comments.find(
+              (c) => c.html_url.startsWith(prUrl + '#') && c.user?.type === 'Bot' && (c.body || '').includes(BOT_MARKER)
+            );
+
+            async function upsertBotComment(body) {
+              if (existingBotComment) {
+                await github.rest.issues.updateComment({
+                  owner,
+                  repo,
+                  comment_id: existingBotComment.id,
+                  body
+                });
+              } else {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: prNumber,
+                  body
+                });
+              }
+            }
+
+            // 6. Итог: зелёный или красный статус
+            if (hardErrors.length === 0 && missingUsers.length === 0) {
+              await setStatus('success', `All contributors verified under ${claVersion}`);
+              if (existingBotComment) {
+                const rows = verifiedUsers
+                  .map((u) => `| @${u.login} | \`${u.uid}\` | [Confirmed](${u.comment.html_url}) |`)
+                  .join('\n');
+                const okBody = [
+                  BOT_MARKER,
+                  `### ✅ ${claVersion} Verification Passed`,
+                  '',
+                  `All required contributors for scope \`${scopeList.join(', ')}\` have confirmed **${claVersion}** at immutable revision \`${claSha.slice(0, 12)}\`.`,
+                  '',
+                  '| Contributor | GitHub Account ID | Record |',
+                  '| --- | --- | --- |',
+                  rows
+                ].join('\n');
+                await upsertBotComment(okBody);
+              }
+              return;
+            }
+
+            // Иначе блокируем PR и даём готовый текст для копирования
+            const scopeStr = scopeList.join(', ');
+            const readyStatement =
+              `I expressly agree to RCF-CLA 1.0-draft at ${claUrl} for my changes in ${prUrl} ` +
+              `(base: ${pr.base.sha}, head: ${pr.head.sha}) and for all later Submitted Material I submit from this account ` +
+              `to any repository of the project under the same CLA version, until I give written notice ending this for future submissions. ` +
+              `This is offered to RC-Foundry ${founderLabel}. I have had the opportunity to review the CLA. ` +
+              `I authorize review now and the gratuitous, non-exclusive, commercially sublicensable grants for accepted ` +
+              `material under that CLA. I confirm my authority under Section 6.`;
+
+            const lines = [BOT_MARKER, `### ❌ ${claVersion} Verification Required`, ''];
+
+            if (hardErrors.length > 0) {
+              lines.push('#### Blocking commit issues:');
+              for (const err of hardErrors) lines.push(`- ${err}`);
+              lines.push('');
+            }
+
+            if (missingUsers.length > 0) {
+              lines.push('#### Missing or outdated CLA confirmation:');
+              for (const u of missingUsers) {
+                const note = u.withdrawn ? ' *(consent withdrawn)*' : '';
+                lines.push(`- @${u.login} (GitHub Account ID: \`${u.uid}\`)${note}`);
+              }
+              lines.push('');
+              lines.push(`Please review **${claVersion}** at: ${claUrl}`);
+              lines.push('');
+              lines.push('Each contributor listed above must post the following statement as a **separate comment** from their own GitHub account (do not edit checkboxes; if new component scopes are added later, confirm again):');
+              lines.push('');
+              lines.push('```text');
+              lines.push(readyStatement);
+              lines.push('```');
+            }
+
+            await upsertBotComment(lines.join('\n'));
+
+            const failSummary = hardErrors.length > 0
+              ? `Commit verification failed (${hardErrors.length} issue(s))`
+              : `${claVersion} confirmation required from: ${missingUsers.map((u) => '@' + u.login).join(', ')}`;
+
+            await setStatus('failure', failSummary);
+            core.setFailed(failSummary);

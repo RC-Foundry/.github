@@ -1,0 +1,196 @@
+DRAFT — NOT IN EFFECT
+This is an unfinished draft (Version 1.0-draft) of the RC-Foundry Source-Available License (RCF-SAL-1.0-draft). It grants no rights, is not an operative license and may change without notice. Do not rely on it or cite it as an effective license.
+
+RC-Foundry Source-Available License, Version 1.0-draft (RCF-SAL-1.0-draft)
+Copyright (c) 2026 RC-Foundry and respective contributors
+https://github.com/rc-foundry
+
+This is a source-available license, not an OSI-approved open source license. It covers only designated material. For that material, comply with all applicable terms below or obtain a Separate Agreement expressly authorizing the proposed departure. Official Public Releases are subject to Section 7.2.
+
+1. Acceptance and licensing routes
+
+1.1. The terms must be available before acceptance. By cloning, downloading, compiling, executing, linking, modifying, hosting or Distributing Covered Software in reliance on this License after having an opportunity to review it, You accept these terms. Each obligation applies from its specified trigger and for its stated duration, including after Distribution ends.
+
+1.2. The only routes offered here are full compliance with every applicable condition of this License or a Separate Agreement covering the activity. No selective acceptance. Outside these permissions no rights are granted here. Breach, termination and limited cure are governed by Section 9.
+
+1.3. Nothing here reduces rights independently available under applicable law, a separate grant from an authorized rightsholder, or hosting-platform terms accepted by the relevant rightsholder, including platform viewing and forking within their actual scope. These independent rights do not enlarge this License. See also Section 8.
+
+1.4. Combination, packaging, a new file header or a license designation for another work cannot relicense Covered Software or override its conditions. If simultaneous compliance is impossible, obtain a Separate Agreement covering any departure from these terms and all other required permissions, or do not undertake the activity.
+
+2. Definitions
+
+2.1. Licensor means the individual founder and project administrator operating under the publishing name RC-Foundry at https://github.com/rc-foundry (identified by personal GitHub account @aiiii01, immutable GitHub User ID 119109091), or a lawful successor under Section 7.4. RC-Foundry is a project name, not a separate legal person. Only the Licensor, or an Authorized Licensing Representative acting strictly within its documented authority under Section 7.5, may issue Separate Agreements or licensing exceptions on behalf of the project within the rights actually controlled. No GitHub organization, group, team, repository owner, administrator, maintainer, member or Contributor acquires any licensing authority from platform roles, account access, authorship or maintenance.
+2.2. Contributor means a person supplying a Contribution. This describes participation, not authority over the project or others' material, a commercial privilege, an ownership share or a right to payment.
+
+2.3. You means the person exercising permissions here, including an organization when represented by an authorized person. Each entity must independently comply. Employment alone does not make personal activity organizational. Affiliated Entities are organizations controlling, controlled by or under common control with You by majority voting power or effective power to direct management.
+
+2.4. Source Code Form is the preferred human-readable form for modification, including necessary source, headers, scripts, manifests, schemas, build and installation instructions, interface definitions, configuration templates and documentation needed to modify, build, install or run Covered Software. Do not disclose credentials, private keys, personal data unrelated to lawful attribution, production secrets or unrelated infrastructure configuration; supply functional templates and documented placeholders instead.
+
+2.5. Executable Form is any non-source form, including binaries, bytecode, firmware, installers, containers and minified or obfuscated bundles to the extent they contain non-source material. Compression alone does not change source into Executable Form.
+
+2.6. Covered Software means (a) source expressly designated by the Licensor under this License, (b) its Modifications and (c) Executable Form only to the extent embodying the foregoing, including protected portions. Independent Files and separately licensed material under Section 8 are excluded. Repository, deployment or archive location alone does not change independent rights.
+
+2.7. Modifications are (a) source files resulting from additions, deletions, translation, refactoring or other alteration of Covered Software, and (b) new source files incorporating, adapting or translating a nontrivial part of its protected expression. Unprotected ideas, independently implemented functionality, methods, algorithms and trivial imports, headers or interface declarations needed solely for interoperability do not by themselves qualify.
+
+2.8. Independent Files are separate files neither embodying Covered Software nor constituting Modifications.
+
+2.9. Larger Work means a unified application, distribution, playbook, firmware, plugin system, hardware-software product or network service combining Covered Software with other components through incorporation, linking, embedding, wrapping, orchestration or functional integration. Process, deployment and repository boundaries do not determine this. Mere storage, indexing or aggregation of independent works is insufficient.
+
+2.10. Distribute or Distribution means transferring, publishing, transmitting, sharing, offering for download or otherwise making copies available to a third party in any form.
+
+2.11. Network Interaction means operating a work so third parties can remotely use its functionality, including through websites, APIs, bots or managed services. This alone is not Distribution; transferring copies such as browser scripts or downloadable agents is.
+
+2.12. Effective Technological Measures are DRM, encryption, key enforcement, obfuscation, technical locks or access controls that hinder recipients in exercising their rights here.
+
+2.13. Permitted Noncommercial Purpose means a lawful activity qualifying under Section 4.4 and not accompanied by Commercial Use outside that Section.
+
+2.14. Commercial Use means use, reproduction, modification, combination, Distribution or Network Interaction intended even in part for, directed toward or conducted in connection with commercial advantage, business operations, revenue, commercial cost reduction, paid service delivery or direct or indirect monetary compensation, including Section 4.2. Circumstances expressly permitted in Section 4.4 do not by themselves constitute Commercial Use.
+
+2.15. Required Notices include supplied copyright, patent, attribution, license, disclaimer, modification and Exhibit A notices and every complete line beginning with the words Required Notice followed by a colon.
+
+2.16. Contribution means original protected material a Contributor provides for Covered Software within their authority, not separately licensed external material.
+
+2.17. Separate Agreement means an express written commercial or custom authorization executed with or formally issued by the Licensor (or an Authorized Licensing Representative acting strictly within its documented authority under Section 7.5), identifying the recipient, material, permitted activities and exceptions or replacement terms. All applicable terms not expressly displaced continue to govern. An inbound CLA is not a Separate Agreement.
+
+2.18. Official Public Release means a version of software that is Project-Controlled Material made generally available to the public by or for RC-Foundry or its successor as an official project release, including a renamed continuation, free or paid, in source or executable form. A generally offered standard build is included even if downloads require separate acceptances. Private development, operation of a service without distribution of a project release, and genuinely individual customer deliveries under Section 7.3 are excluded.
+
+2.19. Authorized Licensing Representative means an individual or legal entity expressly authorized in writing by the Licensor to perform specified licensing or administrative acts on the Licensor's behalf strictly within the documented scope and duration of that authorization. Such authorization confers no IP ownership, independent licensing rights or co-Licensor status, and may be modified or revoked by the Licensor at any time without invalidating agreements already validly issued within scope.
+
+2.20. Project-Controlled Material means material for which LICENSE-MAP-draft.md, at the relevant release or submission, lists RC-Foundry as rights administrator, whether under this License or an open source license, excluding third-party material.
+
+3. Grants
+
+3.1. The Licensor, only for rights owned or lawfully sublicensable, and each person independently Distributing Modifications under these terms, only for rights they can grant in those Modifications (each, a Granting Party), grant You an expressly gratuitous, worldwide, non-exclusive, royalty-free, non-transferable, non-sublicensable license for the entire term of the applicable economic rights, subject to Sections 1, 4–6 and 9. Solely for Permitted Noncommercial Purposes You may:
+(a) reproduce, install, use, execute, display and perform Covered Software;
+(b) adapt, translate and otherwise create Modifications;
+(c) combine it into Larger Works subject to Sections 4.1 and 5.6;
+(d) Distribute it with or without Modifications in Source Code Form or Executable Form, alone or within a Larger Work, and make it available to the public; and
+(e) deploy, operate and host it, including through Network Interaction.
+3.2. The same Granting Parties grant You, on the same gratuitous, worldwide, non-exclusive, non-transferable and non-sublicensable basis, solely for Permitted Noncommercial Purposes and activities authorized by Sections 4.5 or 4.6, permission to make, use, import and Distribute their unmodified material under patent claims they can license necessarily infringed by that material. This applies for each claim's enforceable term subject to Sections 4 and 9 and any required formalities. It excludes all other Commercial Use, removed code and infringement caused by changes or combinations not supplied by that Granting Party. Where identification or registration is mandatory, the patent permission takes effect only upon compliance; no registration is represented.
+
+3.3. Except as expressly provided, including Sections 4.5, 4.6 and 9.3, no further rights are granted. Statutory limitations and exhaustion remain unaffected to the extent applicable. Marks are reserved under Section 6.4. No licensee owes routine or on-demand use, revenue or accounting reports under this License, except as mandatory law requires. Required notices and source access are unaffected.
+
+4. Project-wide noncommercial limitation
+
+4.1. Share-alike is file-level. The permission to use Covered Software is noncommercial both standalone and as part of a Larger Work considered as a whole. Even one covered portion requires a Separate Agreement for Commercial Use of that combination regardless of its size, importance or frequency of execution. Independent components retain their rights when used apart from Covered Software.
+
+4.2. Except as expressly provided in Sections 4.4–4.6, the following and all other Commercial Use require a prior Separate Agreement:
+(a) sales, resale, rentals, paid access, membership, subscriptions, paid early access and gated features, except documented physical media and shipping costs under Section 4.4(d);
+(b) internal use within or for a for-profit enterprise or freelance business, including production, development, QA, benchmarking, automation and administration;
+(c) bundling with commercial hardware or software, paid plugins, freemium products, trials, adware or monetized installers, even at no extra price;
+(d) hosting, SaaS, PaaS, APIs, managed services, cloud offerings or backends operated by or for a business, for a fee, with advertising, for lead generation or otherwise for commercial advantage, including free tiers of such offerings. Paying an infrastructure provider to host Your own Permitted Noncommercial Purpose is not by itself Commercial Use by You or that provider;
+(e) paid consulting, system building, integration, deployment, maintenance, training or support using Covered Software or a Larger Work;
+(f) advertising, affiliate revenue, commercial marketing or monetization of telemetry or data; and
+(g) business evaluation or pilots in staging, production or commercial workflows.
+
+4.3. Do not evade Section 4 by using helpers, wrappers, CLI calls, plugins, IPC/RPC, APIs, microservices, containers, contractors or Affiliated Entities as part of a commercial product, service or business workflow.
+
+4.4. Each of the following is a Permitted Noncommercial Purpose within its stated limits. Where an item expressly permits an activity, it prevails over Sections 2.14 and 4.2. Any accompanying activity not expressly permitted by the item, such as advertising, paid access or gating, remains subject to Section 4.2:
+(a) private personal use, self-study, experimentation, testing, customization, entertainment and noncommercial hobby projects, including their free Distribution and hosting;
+(b) noncommercial teaching, study, coursework and non-sponsored public-interest research by students, educators, accredited nonprofit educational institutions and public nonprofit research institutions, excluding contract R&D. Ordinary salaries at eligible institutions do not alone disqualify such activities;
+(c) public-benefit activity of registered charitable, humanitarian, environmental or volunteer nonprofits furthering their noncommercial mission, excluding commercial arms, commercial contractors and revenue-generating offerings;
+(d) unconditional donations for noncommercial development with no entitlement to promotion, advertising, support, preferential treatment, features or access, provided all generally released builds and features are equally available without gating or paid early access and corresponding covered source is freely public; and reimbursement only of documented actual physical media and shipping costs for physical copies;
+(e) unpaid personal preparation, testing, documentation and submission of contributions outside working duties and working time, without employer resources or employer rights. Subsequent commercialization by the Licensor does not alone disqualify this activity.
+
+4.5. Notwithstanding Sections 2.14, 3, 4.1–4.3 and 5.6(a), a prospective commercial licensee (together with its Affiliated Entities) may:
+(a) passively inspect publicly available source in a browser; and
+(b) for a single period of 21 consecutive calendar days starting on the first clone, download or execution by any of them, clone, build, execute, modify as needed for testing, integrate, benchmark and deploy Covered Software strictly within isolated, non-public test environments solely to evaluate compatibility with its own systems and decide whether to request a Separate Agreement. No production use, live commercial workflow, Distribution or third-party Network Interaction is authorized. Upon expiration of the 21-day period, all such evaluation use must cease and all copies must be deleted unless a Separate Agreement is obtained.
+
+4.6. Notwithstanding Sections 2.14, 3, 4.1–4.3, 5.6(a) and 7.1, preparing a contribution to Covered Software for a business, within employment or contractual duties, or involving employer or client rights requires prior express written authorization from the Licensor (or an Authorized Licensing Representative expressly authorized for that purpose) identifying the proposed contribution. This authorization is not a Separate Agreement. That limited authorization permits only the copying, modification, compilation, isolated testing and submission necessary for that PR. No internal operational use, business evaluation, general QA, production or paid delivery is authorized. The actual rightsholder must authorize the applicable CLA grant before submission. No special rights arise from contribution.
+
+5. File-level share-alike and source availability
+
+5.1. These obligations cover original covered files and each Modification, not Independent Files, subject to Section 5.6.
+
+5.2. On Distribution in Source Code Form, provide Covered Software and Modifications under this exact License, include an unmodified copy, and do not relicense them, add restrictions or impose Effective Technological Measures. This does not limit independent grants of rights You own, including a CLA grant to the Licensor. It does not authorize relicensing others' material.
+
+5.3. Mark each modified file You Distribute prominently near its top with modifier name or consistent pseudonym, date and concise description distinguishing changes from official releases. Include a changelog where practical. For formats without comments use associated metadata.
+
+5.4. On Distribution in Executable Form, including within a Larger Work:
+(a) provide the complete corresponding Source Code Form of all distributed Covered Software including Modifications and necessary build scripts under this License no later than first Distribution of that version. For public Distribution, publish it via a working public repository or direct download free of charge without mandatory registration (bundled copies alone do not suffice). For strictly non-public Distribution to specific recipients, supplying the complete corresponding Source Code Form directly alongside the Executable Form (including in a bundled archive or on the same medium) suffices;
+(b) For public Distribution, maintain access throughout Distribution and for at least twelve months after Your last Distribution of each version;
+(c) include this License and prominently identify RCF-SAL-1.0-draft and a working free source URL or instructions in accompanying documentation, license notices, installer metadata and applicable About or CLI help displays; and
+(d) impose no Effective Technological Measures hindering access, inspection, modification or rebuilding.
+
+5.5. When You engage in Network Interaction using Covered Software whose source differs from an Official Public Release, whoever made the changes, prominently offer every interacting user the full corresponding source of that covered version including changes and necessary build scripts under this License at no charge. Keep a visible working download link in the interface or prominently accessible service or API documentation throughout operation. This does not require disclosure of Independent Files or separately licensed components beyond their own terms.
+
+5.6. Creating, using, reproducing, modifying, operating, hosting or Distributing a Larger Work requires all applicable conditions below:
+(a) the combination as a whole serves only Permitted Noncommercial Purposes;
+(b) Covered Software remains under this License subject to Sections 5 and 6;
+(c) independent components keep their terms. All obligations must be simultaneously satisfiable without requiring different licensing of Covered Software, authorization of commercial use of the combination, removal of any applicable restriction, source or notice duty, or impairment of independent rights. No whole-work designation overrides this License;
+(d) when offering or Distributing the combination, prominently warn recipients that it includes RCF-SAL-1.0-draft material and Commercial Use of the combination requires a Separate Agreement; and
+(e) no Effective Technological Measure, EULA or other contractual restriction impairs recipients' rights here.
+If obligations conflict, do not proceed without all necessary permissions from the relevant rightsholders, including a Separate Agreement for any departure from this License.
+
+5.7. Moving, translating or refactoring protected expression into another file does not evade Section 2.7.
+
+5.8. Private noncommercial changes neither Distributed nor exposed to third parties via Network Interaction trigger no source publication under Sections 5.2–5.5.
+
+5.9. You may not transfer or sublicense permissions received here. Each compliant Distribution gives recipients permissions under these exact terms directly from the applicable Granting Party in Section 3, including the Licensor acting under inbound sublicensing authority. No restriction here limits rights You hold independently.
+
+6. Notices and marks
+
+6.1. Preserve every Required Notice intact and unobscured in source and reproduce it accessibly with executables, e.g. in accompanying files or an About or CLI display. Add accurate notices for Your own changes without diminishing existing notices.
+
+6.2. Each Distribution of Covered Software or a Larger Work must include this unmodified License, both complete Exhibit B lines and all other Required Notices, attribution to RC-Foundry and contributors, and applicable Section 5.3 notices.
+
+6.3. Do not disable, remove, bypass or obscure built-in attribution, license or source disclosure mechanisms.
+
+6.4. No rights to project or contributor marks, logos, names, domains or handles are granted beyond necessary accurate notices. Do not imply endorsement, sponsorship, affiliation or official status, or misleadingly distribute a modified release under the original name.
+
+7. Separate Agreements and continuing source commitment
+
+7.1. Subject to Sections 4.5 and 4.6, Commercial Use, exceptions from Section 5 and alternative licensing by You require a prior Separate Agreement. Informal messages, issue comments and silence are insufficient.
+
+7.2. For each Official Public Release the Licensor undertakes to publish, no later than release, the complete corresponding Source Code Form of the software in that release that is Project-Controlled Material, including incorporated contributions and necessary build materials, freely readable and downloadable without registration under public source-available or open source terms. This applies to future official versions and public license changes, including after a transfer. It is not a promise to create future releases. It does not require disclosure of independent third-party components beyond their own terms.
+
+While actively hosting the project, the Licensor will use reasonable efforts to maintain public source access to each Official Public Release and to restore interrupted access or provide an alternative location. The Licensor satisfies any continuing archival obligation for a release, including upon or after discontinuation of project hosting, by depositing the complete corresponding source archive with notices into at least one reputable independent public archive (such as Software Heritage or the Internet Archive) and permitting preservation and verbatim redistribution of exact source archives with notices for this purpose. The Licensor may not revoke permissions already validly granted to compliant recipients merely because of relicensing or discontinuation. This commitment does not promise perpetual operation of any particular host or indefinite personal maintenance after archival deposit. Section 5.4(b) governs ordinary downstream distributors, not the Licensor's archival undertaking.
+
+7.3. The Licensor may grant individual commercial, proprietary or custom Separate Agreements for identified customers, including closed integration in a customer's independent product, without requiring publication of private customer versions or that product. A general public project release cannot be converted into a private delivery merely by renaming it or issuing standard agreements to individual downloaders. Individual agreements do not cancel Section 7.2 for any official release.
+
+7.4. The Licensor may change prospective public licensing, including to open source, only within actual rights and subject to Section 7.2 and applicable contributor terms. Before any voluntary transfer of project licensing authority the Licensor must secure written assumption of these duties and applicable inbound conditions by the successor. Account or brand transfer alone does not convey these rights. Mandatory succession rules remain unaffected.
+
+7.5. The Licensor retains sole and exclusive authority over project licensing policy, Separate Agreements, licensing exceptions and official license revisions within the rights lawfully controlled. The Licensor may appoint, limit or revoke Authorized Licensing Representatives to act on the Licensor's behalf within expressly documented authority. No hosting-platform organization, group, team, repository or organization owner, administrator, maintainer, developer, employer or Contributor acquires any licensing authority, co-Licensor status or right to grant exceptions through membership, platform ownership, administrative access, authorship, contribution or management roles. No change in platform organization ownership or account control transfers Licensor status absent compliance with Section 7.4 or mandatory succession law. Delegation does not authorize circumvention of Section 7.2 or applicable contributor terms, and does not replace formal instruments (such as a power of attorney) where mandatory law requires them.
+
+8. Separately licensed components
+
+8.1. Separate terms for project or third-party components may be identified by authorized headers, directory licenses, notices or the license map.
+8.2. Nothing here modifies independently granted rights, including commercial use, redistribution and sublicensing of those components.
+8.3. Using Covered Software in a combination remains subject to Sections 4 and 5.6.
+8.4. Merely relabeling a file cannot change its licensing. Only authorized designations apply.
+
+9. Termination and patent defense
+
+9.1. Subject to law and Section 9.2, breach of an applicable condition automatically terminates all Your permissions under this License, including those under Sections 3, 4.5 and 4.6, without notice, except as stated in Section 9.3. Immediately stop all activities requiring those permissions. Remedies depend on applicable law.
+
+9.2. For a first unintentional breach, permissions automatically resume upon full cure if You promptly stop the breach and restore compliance, including reasonable remediation of past distributions, missing source and notices, within 30 calendar days from the earlier of discovery or written notice. Willful breaches, deliberate unauthorized Commercial Use, subsequent breaches after reinstatement and Section 9.4 events cannot be cured here. Absent timely cure, termination is permanent unless expressly reversed in writing by the applicable Granting Party. No remedy is waived.
+
+9.3. On permanent termination cease use and delete copies held solely under these permissions except legally required records, legitimate evidence and routine backups not restored for use. Independent rights remain unaffected. Notwithstanding Sections 9.1 and 9.4, You may perform only acts strictly needed to complete an authorized cure or meet surviving source and notice obligations. No new executable releases, operational or commercial use are permitted by this exception.
+
+9.4. If You or an Affiliated Entity initiate or assert a written patent infringement claim or proceeding alleging infringement by Covered Software alone or in combination, all Your copyright and patent permissions under this License terminate immediately and permanently, except Section 9.3. Purely defensive counterclaims or cross-claims directly responding to a patent infringement claim against You are excluded. This does not terminate independent CLA grants, Separate Agreements or rights under other licenses.
+
+9.5. Compliant downstream recipients retain direct permissions lawfully acquired before termination. Sections 1, 2, 3.3, 6.4, 7–12 and continuing obligations for earlier distributions survive as necessary to give them effect.
+
+10. Disclaimer
+
+TO THE EXTENT PERMITTED BY LAW, COVERED SOFTWARE IS PROVIDED AS IS AND AS AVAILABLE WITHOUT EXPRESS, IMPLIED OR STATUTORY WARRANTIES INCLUDING TITLE, NON-INFRINGEMENT, MERCHANTABILITY, FITNESS, ACCURACY, SECURITY AND FREEDOM FROM DEFECTS. YOU ASSUME THE RISK AND COST OF USE, REPAIR AND CORRECTION.
+
+11. Liability
+
+TO THE EXTENT PERMITTED BY LAW, NO LICENSOR, CONTRIBUTOR OR PERMITTED DISTRIBUTOR IS LIABLE UNDER CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHER THEORY FOR DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE OR CONSEQUENTIAL LOSS, INCLUDING LOST DATA, REVENUE, PROFITS, GOODWILL, INTERRUPTION, SUBSTITUTE SERVICES OR EQUIPMENT FAILURE, EVEN IF ADVISED OF THE POSSIBILITY. LIABILITY THAT CANNOT LAWFULLY BE EXCLUDED OR LIMITED REMAINS UNAFFECTED.
+
+12. General provisions
+
+12.1. Non-waivable statutory rights and exceptions, including applicable fair use or fair dealing, remain unaffected.
+12.2. If compliance is impossible, stop activities relying on the affected permissions unless a lawful Separate Agreement resolves the conflict. No agreement authorizes violation of mandatory law.
+12.3. Invalid terms are severable and may be narrowed only where lawful to preserve intent. Remaining provisions continue.
+12.4. This License governs permissions granted here except as expressly superseded by a Separate Agreement. It does not displace a CLA, independent grant or other component license. Required Notices do not independently change the terms. Delay in enforcement is not waiver.
+12.5. English controls to the extent permitted by law. Translations are informational. No choice of governing law or forum is made.
+12.6. Only the Licensor may publish numbered official revisions. Every official revision must preserve Section 7.2's source commitment and the individual agreement exception. This version applies to the copies offered under it; there is no automatic upgrade. Do not publish altered licenses under RC-Foundry or RCF-SAL branding without prior written permission. Verbatim copying of this License and its notices is permitted for compliance and documentation.
+
+Exhibit A — Headers
+Each covered source file must identify the SPDX license field value LicenseRef-RCF-SAL-1.0-draft, accurate copyright attribution, RC-Foundry (https://github.com/rc-foundry), LICENSE-draft and NOTICE-draft.md. Preserve existing notices and mark changes under Section 5.3. For formats without comments use an associated notice or metadata file.
+
+Exhibit B — Mandatory notices (each is one complete line)
+Required Notice: RC-Foundry — https://github.com/rc-foundry
+Required Notice: Official RC-Foundry public releases must remain publicly source-readable under RCF-SAL-1.0-draft Section 7.2; individual customer exceptions are defined in Section 7.3.
